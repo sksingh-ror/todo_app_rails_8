@@ -1,0 +1,23 @@
+<div id="<%= dom_id todo %>">
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+    <h2 style="margin: 0; font-size: 1.25rem;"><%= todo.title %></h2>
+    <% if todo.completed %>
+      <span class="badge badge-success">Completed</span>
+    <% else %>
+      <span class="badge badge-pending">Pending</span>
+    <% end %>
+  </div>
+
+  <div class="card-details" data-accordion-target="content">
+    <div style="color: var(--text-muted); margin-bottom: 1rem; white-space: pre-wrap; margin-top: 1rem;"><%= todo.description %></div>
+    
+    <div class="todo-meta">
+      Created <%= time_ago_in_words(todo.created_at) %> ago
+    </div>
+
+    <div class="todo-actions">
+      <%= link_to "Edit", edit_todo_path(todo), class: "btn btn-outline" %>
+      <%= button_to "Delete", todo, method: :delete, class: "btn btn-danger", form: { style: "display: inline-block;" } %>
+    </div>
+  </div>
+</div>
